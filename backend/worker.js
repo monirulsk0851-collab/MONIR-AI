@@ -62,7 +62,7 @@ export default {
               parts: [{ text: "You are MONIR AI, a helpful, safe, friendly assistant. Reply in Bengali when the user writes Bengali; otherwise use the user's language." }]
             },
             contents,
-            generationConfig: { temperature: 0.7, maxOutputTokens: 1024 }
+            generationConfig: { maxOutputTokens: 1024 }
           })
         }
       );
