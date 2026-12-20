@@ -17,8 +17,8 @@ export default {
       return new Response(JSON.stringify({ error: "Not found" }), { status: 404, headers });
     }
 
-    if (!env.GEMINI_API_KEY) {
-      return new Response(JSON.stringify({ error: "Backend API key is not configured" }), { status: 503, headers });
+    if (!env.GEMINI_API_KEY || !env.GEMINI_MODEL) {
+      return new Response(JSON.stringify({ error: "Backend is not configured: set GEMINI_API_KEY and GEMINI_MODEL" }), { status: 503, headers });
     }
 
     try {
@@ -48,7 +48,7 @@ export default {
         contents.push({ role: "user", parts: [{ text: message }] });
       }
 
-      const model = env.GEMINI_MODEL || "gemini-3.8-flash";
+      const model = env.GEMINI_MODEL;
       const upstream = await fetch(
         `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
         {
