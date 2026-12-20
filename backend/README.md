@@ -37,4 +37,5 @@ Response:
 
 - The Android app sends requests only to an HTTPS backend URL.
 - The provider API key is read from the Worker secret, not from the app.
-- The Android client sends up to 10 recent chat turns so the assistant can follow conversation context. The Worker validates message length and ignores unsupported history roles.\n- This starter endpoint does not yet include user authentication or per-user rate limiting. Before public release, add Cloudflare rate limiting, authentication, abuse monitoring, privacy disclosures, and account-level quotas. Keep the Worker URL private until those protections are in place. Configure CORS to your actual app/site origins if you later add a web client.
+- The Android client sends up to 10 recent chat turns so the assistant can follow conversation context. The Worker validates message length and ignores unsupported history roles.
+- This starter endpoint does not yet include user authentication or per-user rate limiting. Before public release, add Cloudflare rate limiting, authentication, abuse monitoring, privacy disclosures, and account-level quotas. Keep the Worker URL private until those protections are in place. Configure CORS to your actual app/site origins if you later add a web client.
