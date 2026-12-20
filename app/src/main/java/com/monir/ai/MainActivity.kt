@@ -50,7 +50,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
 
     companion object {
         private const val REQUEST_RECORD_AUDIO = 100
-        private const val LANGUAGE_BENGALI = "bn-BD"
+        private const val LANGUAGE_BENGALI = "bn-IN"
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -257,7 +257,10 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
     override fun onInit(status: Int) {
         ttsReady = status == TextToSpeech.SUCCESS
         if (ttsReady) {
-            val result = tts?.setLanguage(Locale("bn", "BD"))
+            var result = tts?.setLanguage(Locale("bn", "IN"))
+            if (result == TextToSpeech.LANG_MISSING_DATA || result == TextToSpeech.LANG_NOT_SUPPORTED) {
+                result = tts?.setLanguage(Locale("bn"))
+            }
             if (result == TextToSpeech.LANG_MISSING_DATA || result == TextToSpeech.LANG_NOT_SUPPORTED) {
                 statusText.text = "ফোনে বাংলা Text-to-Speech ভাষা নেই"
                 ttsReady = false
