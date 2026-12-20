@@ -22,6 +22,7 @@ import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
 import org.json.JSONObject
+import org.json.JSONArray
 import java.net.HttpURLConnection
 import java.net.URL
 import java.nio.charset.StandardCharsets
@@ -185,7 +186,14 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
                     doOutput = true
                     setRequestProperty("Content-Type", "application/json; charset=utf-8")
                 }
-                val payload = JSONObject().put("message", message).toString()
+                val turns = JSONArray()
+                history.takeLast(12).forEach { (role, text) ->
+                    turns.put(JSONObject().put("role", role).put("text", text))
+                }
+                val payload = JSONObject()
+                    .put("message", message)
+                    .put("history", turns)
+                    .toString()
                 connection.outputStream.use { it.write(payload.toByteArray(StandardCharsets.UTF_8)) }
                 val code = connection.responseCode
                 val stream = if (code in 200..299) connection.inputStream else connection.errorStream
