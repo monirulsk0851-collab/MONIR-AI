@@ -55,8 +55,8 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        tts = TextToSpeech(this, this)
         buildScreen()
+        tts = TextToSpeech(this, this)
         addMessage("assistant", "আসসালামু আলাইকুম! আমি MONIR AI। আমাকে লিখে অথবা মাইক্রোফোনে কথা বলে প্রশ্ন করতে পারো।")
     }
 
@@ -187,7 +187,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
                     setRequestProperty("Content-Type", "application/json; charset=utf-8")
                 }
                 val turns = JSONArray()
-                history.takeLast(12).forEach { (role, text) ->
+                history.dropLast(1).takeLast(10).forEach { (role, text) ->
                     turns.put(JSONObject().put("role", role).put("text", text))
                 }
                 val payload = JSONObject()
