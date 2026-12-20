@@ -7,7 +7,7 @@ This backend keeps the Gemini API key on the server. Never put the key in the An
 1. Create a Cloudflare account and a new Worker.
 2. Paste the contents of `worker.js` into the Worker editor and deploy.
 3. In Worker Settings → Variables and Secrets, add a secret named `GEMINI_API_KEY` with your key from Google AI Studio.
-4. Optionally add a variable `GEMINI_MODEL` if you want to select a model supported by your API key/project. Default: `gemini-3.8-flash` (verify model availability for your Google AI project before production use).
+4. Optionally add a variable `GEMINI_MODEL` to override the default model ID `gemini-3.8-flash`. Verify that the model is available to your Google AI project.
 5. Copy the Worker HTTPS URL.
 6. Install the MONIR AI APK, tap the gear button, and save the Worker URL. The app appends `/chat`.
 
