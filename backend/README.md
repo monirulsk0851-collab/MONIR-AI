@@ -2,14 +2,22 @@
 
 This backend keeps the Gemini API key on the server. Never put the key in the Android app or commit it to Git.
 
-## Deploy
+## Deploy (automated through GitHub Actions)
 
-1. Create a Cloudflare account and a new Worker.
-2. Paste the contents of `worker.js` into the Worker editor and deploy.
-3. In Worker Settings → Variables and Secrets, add a secret named `GEMINI_API_KEY` with your key from Google AI Studio.
-4. Optionally add a variable `GEMINI_MODEL` to override the default model ID `gemini-3.8-flash`. Verify that the model is available to your Google AI project.
-5. Copy the Worker HTTPS URL.
-6. Install the MONIR AI APK, tap the gear button, and save the Worker URL. The app appends `/chat`.
+The repository includes `wrangler.toml` and `.github/workflows/deploy-backend.yml`. To enable deployment:
+
+1. Create a Gemini API key in [Google AI Studio](https://aistudio.google.com/app/apikey). Keep it private.
+2. Create a Cloudflare API token with **Workers Scripts: Edit** permission for the correct account. Do not use a Global API Key.
+3. In Cloudflare Dashboard, copy the Account ID from the account overview.
+4. In GitHub, open this repository → Settings → Secrets and variables → Actions → New repository secret. Add these three repository secrets:
+   - `CLOUDFLARE_API_TOKEN` — the Cloudflare API token.
+   - `CLOUDFLARE_ACCOUNT_ID` — the Cloudflare Account ID.
+   - `GEMINI_API_KEY` — the Google AI Studio API key.
+5. Open Actions → **Deploy MONIR AI Backend** → Run workflow. The workflow deploys the Worker and sets the Gemini key as a Worker secret.
+6. The Worker URL will be `https://monir-ai-backend.<your-cloudflare-subdomain>.workers.dev`.
+7. Install the latest MONIR AI APK, tap ⚙, and save that HTTPS Worker URL. The app automatically appends `/chat`.
+
+Never paste any API key or Cloudflare token into chat, source files, commits, or screenshots. The deployment workflow requires the three GitHub secrets above; it cannot deploy until they exist.
 
 ## API
 
